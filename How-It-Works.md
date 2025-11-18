@@ -13,3 +13,9 @@ All four of these numbers are divisible by 7, so the five letters can encode 168
 | 43425             | 60           | 1125                | 2268945000      | 2211840000  |
 | 33525             | 30           | 675                 | 680683500       | 663552000   |
 | 42525 (not used)  | 30           | 405                 | 408410100       | 398131200   |
+
+# Idle Codewords
+
+When the transmitter has no data to send, it sends the idle codewords alternately. They are 0xfc5555560 and 0x03555559f, which are sent little-endian as 000001101010101010101010101000111111 and 111110011010101010101010101011000000 respectively. Since 1100000, 0000011, and 0101010 are on row 0 of the letter table, but 1000000, 0000000, and 0000001 are on row 7, which is never used to encode anything, a framing error of idle codewords is guaranteed to have a row-7 letter opposite two row-0 letters. The receiver notices this and changes the bit counter to synchronize.
+
+The idle sequence is designed to have a strong component at half the bit rate, which can be used to synchronize the clock.
