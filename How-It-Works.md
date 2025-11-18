@@ -4,12 +4,12 @@ There are 9075135300 36-bit words with 18 bits set. This includes words like 0xf
 
 We need only to encode 4294967296 plaintext words plus short words (about 17M), control words, and idle codewords, so I reduced the run length and number of codewords by using five seven-bit groups (called letters), each having at least 2 zeros and at least 2 ones, and a parity bit. There are 21 letters with 2 ones, 35 with 3 ones, 35 with 4 ones, and 21 with 5 ones.
 
-All four of these numbers are divisible by 7, so the five letters can encode 16807 base-7 numbers. 16384 is enough for binary, so I found a set of criteria that reduces it to 16384 and eliminates 00000, which I then used for the idle codewords.
+All four of these numbers are divisible by 7, so the five letters can encode 16807 base-7 numbers. 16384 is enough for binary, so I found a set of criteria that reduces it to 16384 and eliminates 00000, which I then used for the idle codewords. The last two columns are doubled because every codeword can have all its bits flipped to make another codeword.
 
-| Pattern | Permutations | Column combinations |
-| ------- | ------------ | ------------------- |
-| 43434   | 10           | 3125                |
-| 33435   | 20           | 1875                |
-| 43425   | 60           | 1125                |
-| 33525   | 30           | 675                 |
-| 42525   | 30           | 405                 |
+| Pattern           | Permutations | Column combinations | Using all 16807 | Using 16384 |
+| ----------------- | -----------: | ------------------: | --------------: | ----------: |
+| 43434             | 10           | 3125                | 1050437500      | 1024000000  |
+| 33435             | 20           | 1875                | 1260525000      | 1228800000  |
+| 43425             | 60           | 1125                | 2268945000      | 2211840000  |
+| 33525             | 30           | 675                 | 680683500       | 663552000   |
+| 42525 (not used)  | 30           | 405                 | 408410100       | 398131200   |
